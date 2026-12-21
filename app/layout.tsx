@@ -40,6 +40,23 @@ export const metadata: Metadata = {
     "Creative Developer",
     "Portfolio",
   ],
+  openGraph: {
+    title: "SHAURYA KUNDAN — Developer & Problem Solver",
+    description:
+      "Cinematic monochrome portfolio of Shaurya Kundan. Turning complexity into code through full-stack engineering and interactive 3D web experiences.",
+    type: "website",
+    locale: "en_IN",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "SHAURYA KUNDAN — Developer & Problem Solver",
+    description:
+      "Cinematic monochrome portfolio of Shaurya Kundan. Turning complexity into code.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export const viewport: Viewport = {
