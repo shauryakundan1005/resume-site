@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowUp, ArrowUpRight, Check, Copy } from "lucide-react";
-import { SITE_META } from "@/lib/data";
+import { ArrowUp, ArrowUpRight, Check } from "lucide-react";
+import { RESUME_URL, SITE_META } from "@/lib/data";
 import { getGSAP } from "@/lib/gsap";
 import { useViewportState } from "@/hooks/useViewport";
 import Magnetic from "@/components/Magnetic";
@@ -11,7 +11,7 @@ export default function Contact() {
   const { reducedMotion, mounted } = useViewportState();
   const sectionRef = useRef<HTMLElement>(null);
   const ruleRef = useRef<HTMLDivElement>(null);
-  const linesRef = useRef<(HTMLSpanElement | null)[]>([]);
+  const centerRef = useRef<HTMLDivElement>(null);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -36,20 +36,18 @@ export default function Contact() {
         );
       }
 
-      const validLines = linesRef.current.filter(Boolean);
-      if (validLines.length > 0) {
+      if (centerRef.current) {
         gsap.fromTo(
-          validLines,
-          { yPercent: 108, opacity: 0 },
+          centerRef.current,
+          { y: 36, opacity: 0 },
           {
-            yPercent: 0,
+            y: 0,
             opacity: 1,
-            duration: 0.95,
-            stagger: 0.12,
+            duration: 1,
             ease: "power3.out",
             scrollTrigger: {
-              trigger: sectionRef.current,
-              start: "top 75%",
+              trigger: centerRef.current,
+              start: "top 80%",
               toggleActions: "play none none reverse",
             },
           }
@@ -64,7 +62,7 @@ export default function Contact() {
     try {
       await navigator.clipboard.writeText(SITE_META.email);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2400);
+      setTimeout(() => setCopied(false), 2200);
     } catch {
       window.location.href = `mailto:${SITE_META.email}`;
     }
@@ -78,10 +76,21 @@ export default function Contact() {
     <footer
       id="contact"
       ref={sectionRef}
-      className="relative pt-32 pb-12 md:pt-48 md:pb-16"
+      className="relative flex min-h-[85vh] flex-col justify-between pt-32 pb-12 md:pt-44 md:pb-14"
     >
-      <div className="mx-auto w-full max-w-[1600px] px-6 md:px-16 lg:px-20">
-        <div className="relative mb-16 pt-5 md:mb-20">
+      {/* Subtle chiaroscuro studio aura */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-1/2 h-[460px] -translate-y-1/2 opacity-60"
+        style={{
+          background:
+            "radial-gradient(ellipse 46% 50% at 50% 50%, rgba(255,255,255,0.06) 0%, rgba(5,5,5,0) 75%)",
+        }}
+      />
+
+      <div className="relative z-10 mx-auto flex w-full max-w-[1600px] flex-1 flex-col justify-between px-6 md:px-16 lg:px-20">
+        {/* Top Index Header */}
+        <div className="relative flex items-baseline justify-between pt-5">
           <div
             ref={ruleRef}
             className="absolute inset-x-0 top-0 h-[1px] origin-left bg-white/15 will-change-transform"
@@ -89,50 +98,36 @@ export default function Contact() {
           <span className="font-mono-tech text-[11px] tracking-[0.28em] text-[#A3A3A3] uppercase">
             05 — CONTACT
           </span>
+          <span className="hidden font-mono-tech text-[10px] tracking-[0.24em] text-[#737373] uppercase sm:inline-block">
+            DELHI NCR · INDIA
+          </span>
         </div>
 
-        <h2 className="py-8 font-editorial text-[clamp(3rem,8.8vw,8.4rem)] leading-[0.88] font-light tracking-[-0.03em] text-[#F5F5F5] uppercase md:py-10">
-          <span className="mask-clip block">
-            <span
-              ref={(el) => {
-                linesRef.current[0] = el;
-              }}
-              className="block will-change-transform"
-            >
-              LET&apos;S CREATE
-            </span>
+        {/* Centered Minimalist Closing Statement */}
+        <div
+          ref={centerRef}
+          className="my-auto flex flex-col items-center py-16 text-center will-change-transform md:py-24"
+        >
+          <span className="font-mono-tech text-[10px] tracking-[0.3em] text-[#8A8A8A] uppercase">
+            OPEN FOR ROLES &amp; COLLABORATIONS
           </span>
-          <span className="mask-clip block">
-            <span
-              ref={(el) => {
-                linesRef.current[1] = el;
-              }}
-              className="block italic text-[#C8C8C8] will-change-transform"
-            >
-              SOMETHING
-            </span>
-          </span>
-          <span className="mask-clip block">
-            <span
-              ref={(el) => {
-                linesRef.current[2] = el;
-              }}
-              className="block will-change-transform"
-            >
-              MEANINGFUL.
-            </span>
-          </span>
-        </h2>
 
-        <div className="mt-14 flex flex-col justify-between gap-8 border-t border-white/15 pt-10 md:flex-row md:items-center">
-          <div className="flex flex-wrap items-center gap-4">
+          <h2 className="mt-6 font-editorial text-5xl leading-[0.92] font-light tracking-[-0.025em] text-[#F5F5F5] uppercase sm:text-6xl md:text-7xl lg:text-[5.25rem]">
+            LET&apos;S CREATE
+            <br />
+            <span className="italic text-[#C8C8C8]">SOMETHING</span> MEANINGFUL.
+          </h2>
+
+          {/* Pure Typographic Email Action */}
+          <div className="mt-12 flex flex-col items-center gap-3 md:mt-14">
             <Magnetic strength={0.14}>
               <a
                 href={`mailto:${SITE_META.email}`}
                 data-cursor="EMAIL"
-                className="font-editorial text-2xl tracking-tight text-[#F5F5F5] underline decoration-white/25 underline-offset-8 transition-colors hover:text-white hover:decoration-white md:text-3xl"
+                className="group relative font-editorial text-2xl tracking-tight text-[#F5F5F5] transition-colors hover:text-white sm:text-3xl md:text-4xl"
               >
-                {SITE_META.email}
+                <span>{SITE_META.email}</span>
+                <span className="block h-[1px] w-full origin-center scale-x-50 bg-white/30 transition-transform duration-500 group-hover:scale-x-100 group-hover:bg-white" />
               </a>
             </Magnetic>
 
@@ -140,59 +135,70 @@ export default function Contact() {
               type="button"
               onClick={handleCopyEmail}
               data-cursor="COPY"
-              aria-label="Copy email address"
-              className="inline-flex items-center gap-1.5 border border-white/20 px-3 py-1.5 font-mono-tech text-[10px] tracking-[0.22em] text-[#D4D4D4] uppercase transition-colors hover:border-white hover:bg-white hover:text-[#050505]"
+              className="mt-1 inline-flex items-center gap-1.5 font-mono-tech text-[10px] tracking-[0.26em] text-[#737373] uppercase transition-colors hover:text-[#F5F5F5]"
             >
               {copied ? (
                 <>
-                  <Check className="h-3 w-3" />
-                  <span>COPIED</span>
+                  <Check className="h-3 w-3 text-[#F5F5F5]" />
+                  <span className="text-[#F5F5F5]">COPIED TO CLIPBOARD</span>
                 </>
               ) : (
-                <>
-                  <Copy className="h-3 w-3" />
-                  <span>COPY</span>
-                </>
+                <span>CLICK TO COPY ADDRESS</span>
               )}
             </button>
           </div>
 
-          <div className="flex flex-wrap items-center gap-8 font-mono-tech text-xs tracking-[0.22em] text-[#D4D4D4] uppercase">
-            <Magnetic strength={0.22}>
-              <a
-                href={`mailto:${SITE_META.email}`}
-                className="inline-flex items-center gap-1.5 transition-colors hover:text-white"
-              >
-                EMAIL <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
-            </Magnetic>
+          {/* Quiet Editorial Channel Links */}
+          <div className="mt-12 flex flex-wrap items-center justify-center gap-8 font-mono-tech text-[11px] tracking-[0.24em] text-[#A3A3A3] uppercase md:mt-14 md:gap-12">
             <Magnetic strength={0.22}>
               <a
                 href={SITE_META.github}
                 target="_blank"
                 rel="noreferrer"
+                data-cursor="GITHUB"
                 className="inline-flex items-center gap-1.5 transition-colors hover:text-white"
               >
-                GITHUB <ArrowUpRight className="h-3.5 w-3.5" />
+                <span>GITHUB</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
             </Magnetic>
+
+            <span className="h-1 w-1 rounded-full bg-white/20" aria-hidden="true" />
+
             <Magnetic strength={0.22}>
               <a
                 href={SITE_META.linkedin}
                 target="_blank"
                 rel="noreferrer"
+                data-cursor="LINKEDIN"
                 className="inline-flex items-center gap-1.5 transition-colors hover:text-white"
               >
-                LINKEDIN <ArrowUpRight className="h-3.5 w-3.5" />
+                <span>LINKEDIN</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            </Magnetic>
+
+            <span className="h-1 w-1 rounded-full bg-white/20" aria-hidden="true" />
+
+            <Magnetic strength={0.22}>
+              <a
+                href={RESUME_URL}
+                target="_blank"
+                rel="noreferrer"
+                data-cursor="RESUME"
+                className="inline-flex items-center gap-1.5 transition-colors hover:text-white"
+              >
+                <span>RESUME</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
             </Magnetic>
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 font-mono-tech text-[10px] tracking-[0.24em] text-[#737373] uppercase sm:flex-row sm:items-center md:mt-20">
-          <span>
-            &copy; 2026 {SITE_META.name} — {SITE_META.location}
-          </span>
+        {/* Minimal Footer Colophon */}
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-7 font-mono-tech text-[10px] tracking-[0.24em] text-[#666666] uppercase sm:flex-row">
+          <span>&copy; 2026 {SITE_META.name}</span>
+          <span className="hidden md:inline-block">{SITE_META.location}</span>
           <Magnetic strength={0.25}>
             <button
               type="button"

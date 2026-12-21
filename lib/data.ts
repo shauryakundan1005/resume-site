@@ -49,9 +49,9 @@ export const SITE_META = {
   role: "DEVELOPER & PROBLEM SOLVER",
   tagline: "TURNING COMPLEXITY INTO CODE.",
   location: "INDIA — 2026",
-  email: "shauryaverma.dev@gmail.com",
-  github: "https://github.com/shauryaverma",
-  linkedin: "https://www.linkedin.com/in/shauryaverma",
+  email: "omshaurya941@gmail.com",
+  github: "https://github.com/shauryakundan1005",
+  linkedin: "https://www.linkedin.com/in/shauryakundan105",
 };
 
 export const PROJECTS: ProjectItem[] = [
@@ -162,34 +162,73 @@ export const EDUCATION: EducationItem = {
 export const EXPERTISE: ExpertiseCategory[] = [
   {
     index: "01",
-    title: "FRONTEND",
-    subtitle: "Interface Craft & Spatial Motion",
-    skills: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
+    title: "LANGUAGES",
+    subtitle: "Syntax & Systems",
+    skills: [
+      "Java",
+      "JavaScript (ES6+)",
+      "TypeScript",
+      "Python",
+      "SQL",
+      "C / C++",
+      "HTML5 & CSS3",
+    ],
     statement:
-      "Editorial precision translated into reactive component systems, GPU-composited motion, and accessible visual hierarchy.",
+      "Algorithmic rigor across object-oriented services, asynchronous runtimes, relational queries, and systems programming.",
   },
   {
     index: "02",
-    title: "BACKEND",
-    subtitle: "Distributed Logic & Data Integrity",
-    skills: ["Node.js", "Express.js", "MongoDB"],
+    title: "FRONTEND & REAL-TIME",
+    subtitle: "Interfaces & Streams",
+    skills: ["React.js", "Next.js", "Redux", "Tailwind CSS", "Socket.IO"],
     statement:
-      "Resilient API architectures, real-time socket topologies, and structured persistence engineered for scale.",
+      "Responsive component architectures, predictable state orchestration, and low-latency bi-directional client experiences.",
   },
   {
     index: "03",
-    title: "PROGRAMMING",
-    subtitle: "Foundational Languages & Systems",
-    skills: ["Java", "JavaScript", "Python"],
+    title: "BACKEND & DATABASES",
+    subtitle: "APIs & Persistence",
+    skills: [
+      "Node.js",
+      "Express.js",
+      "RESTful APIs",
+      "MongoDB",
+      "MySQL",
+      "Mongoose",
+      "JWT & RBAC",
+    ],
     statement:
-      "Algorithmic rigor across object-oriented services, asynchronous web runtimes, and rapid analytical scripting.",
+      "Modular MVC architectures, aggregation pipelines, role-based access control, and indexed data models engineered for scale.",
   },
   {
     index: "04",
-    title: "AI / ML",
-    subtitle: "Applied Intelligence & Automation",
-    skills: ["Machine Learning", "AI Development"],
+    title: "DEVOPS & TOOLING",
+    subtitle: "Containers & Delivery",
+    skills: [
+      "Docker",
+      "Git & GitHub",
+      "CI / CD",
+      "Postman",
+      "Vercel & Render",
+      "Cloudinary",
+      "Figma",
+    ],
     statement:
-      "Integrating predictive models, intelligent workflows, and modern AI capabilities directly into production software.",
+      "Containerized environments, automated deployment workflows, API testing, and cloud media storage pipelines.",
+  },
+  {
+    index: "05",
+    title: "CORE CS & AI",
+    subtitle: "Foundations & Intelligence",
+    skills: [
+      "Data Structures & Algorithms",
+      "OOP",
+      "DBMS",
+      "Operating Systems",
+      "Computer Networks",
+      "AI / ML",
+    ],
+    statement:
+      "First-principles computer science foundations combined with applied machine learning and intelligent system design.",
   },
 ];
