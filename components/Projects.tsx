@@ -8,10 +8,9 @@ import { useViewportState } from "@/hooks/useViewport";
 import Magnetic from "@/components/Magnetic";
 
 const DISPLAY_TITLES: Record<string, string> = {
-  taksh: "TAKSH",
-  "developers-on-board": "DEVELOPERS ON BOARD",
-  "realtime-chat": "REAL-TIME CHAT",
-  "video-surfing": "VIDEO SURFING",
+  "space-line": "SPACE LINE",
+  sapp: "SAPP",
+  devonboard: "DEVONBOARD",
 };
 
 function MonochromeProjectPlate({
@@ -107,21 +106,42 @@ function MonochromeProjectPlate({
           ) : null}
 
           {theme === "chat" ? (
-            <div className="w-full max-w-[275px] space-y-2 border border-white/15 bg-black/55 p-3">
-              <div className="flex items-center justify-between border-b border-white/10 pb-1.5 font-mono-tech text-[7px] tracking-[0.24em] text-white/55">
-                <span>SOCKET.IO // LIVE</span>
-                <span className="h-1.5 w-1.5 rounded-full bg-white/80" />
+            <div className="w-full max-w-[290px] border border-white/20 bg-black/65 p-3">
+              <div className="mb-2.5 flex items-center justify-between border-b border-white/10 pb-1.5 font-mono-tech text-[7px] tracking-[0.24em] text-white/65">
+                <span>SPACE LINE // WS:80</span>
+                <span className="inline-flex items-center gap-1">
+                  <span className="h-1.5 w-1.5 rounded-full bg-white/90" />
+                  <span>SYNC</span>
+                </span>
               </div>
-              <div className="w-4/5 border border-white/15 bg-white/[0.04] px-2.5 py-1.5">
-                <div className="h-1 w-20 bg-white/45" />
-                <div className="mt-1 h-1 w-12 bg-white/20" />
-              </div>
-              <div className="ml-auto w-3/4 border border-white/30 bg-white/[0.12] px-2.5 py-1.5">
-                <div className="ml-auto h-1 w-16 bg-white/75" />
-                <div className="mt-1 ml-auto h-1 w-10 bg-white/35" />
-              </div>
-              <div className="w-3/5 border border-white/15 bg-white/[0.04] px-2.5 py-1.5">
-                <div className="h-1 w-14 bg-white/40" />
+              <div className="grid grid-cols-12 gap-2">
+                {/* Left spatial room rail */}
+                <div className="col-span-4 space-y-1.5 border-r border-white/10 pr-2">
+                  <div className="border border-white/25 bg-white/[0.08] px-1.5 py-1 font-mono-tech text-[6.5px] tracking-[0.18em] text-white/85">
+                    #ORBIT
+                  </div>
+                  <div className="border border-white/10 px-1.5 py-1 font-mono-tech text-[6.5px] tracking-[0.18em] text-white/40">
+                    #RELAY
+                  </div>
+                  <div className="border border-white/10 px-1.5 py-1 font-mono-tech text-[6.5px] tracking-[0.18em] text-white/40">
+                    #CORE
+                  </div>
+                </div>
+                {/* Right encrypted message stream */}
+                <div className="col-span-8 space-y-1.5">
+                  <div className="w-5/6 border border-white/15 bg-white/[0.04] px-2 py-1">
+                    <div className="h-1 w-14 bg-white/45" />
+                    <div className="mt-1 h-1 w-9 bg-white/20" />
+                  </div>
+                  <div className="ml-auto w-5/6 border border-white/35 bg-white/[0.12] px-2 py-1">
+                    <div className="ml-auto h-1 w-16 bg-white/80" />
+                    <div className="mt-1 ml-auto h-1 w-8 bg-white/35" />
+                  </div>
+                  <div className="flex items-center justify-between pt-0.5 font-mono-tech text-[6px] tracking-[0.2em] text-white/45">
+                    <span>JWT VERIFIED</span>
+                    <span>READ ✓✓</span>
+                  </div>
+                </div>
               </div>
             </div>
           ) : null}
@@ -133,7 +153,7 @@ function MonochromeProjectPlate({
                   <div className="ml-0.5 h-0 w-0 border-y-[5px] border-l-[8px] border-y-transparent border-l-white/90" />
                 </div>
                 <span className="absolute right-2 bottom-1.5 font-mono-tech text-[7px] tracking-[0.2em] text-white/50">
-                  1080P // STREAM
+                  SAPP // STREAM
                 </span>
               </div>
               <div className="mt-2.5 flex items-center gap-2">
@@ -150,9 +170,24 @@ function MonochromeProjectPlate({
           <span className="font-editorial text-lg leading-none tracking-tight text-white/95 uppercase italic md:text-xl">
             {DISPLAY_TITLES[project.id] ?? project.title}
           </span>
-          <span className="font-mono-tech text-[8px] tracking-[0.22em] text-[#8E8E8E] uppercase">
-            {project.category.split("/")[0].trim()}
-          </span>
+          {project.liveUrl ? (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              data-cursor="OPEN"
+              aria-label={`Open live site for ${project.title}`}
+              className="inline-flex items-center gap-1 border-b border-white/30 pb-0.5 font-mono-tech text-[9px] tracking-[0.22em] text-white/85 uppercase transition-colors hover:border-white hover:text-white"
+            >
+              <span>LIVE</span>
+              <ArrowUpRight className="h-2.5 w-2.5" />
+            </a>
+          ) : (
+            <span className="font-mono-tech text-[8px] tracking-[0.22em] text-[#8E8E8E] uppercase">
+              {project.category.split("/")[0].trim()}
+            </span>
+          )}
         </div>
       </div>
 
@@ -171,7 +206,7 @@ export default function Projects() {
   const sectionRef = useRef<HTMLElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
-  const cardsRef = useRef<(HTMLButtonElement | null)[]>([]);
+  const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
   const scrollTriggerRef = useRef<{ start: number; end: number } | null>(null);
 
   const arcValueRef = useRef<number>(0);
@@ -263,7 +298,7 @@ export default function Projects() {
       const st = ScrollTrigger.create({
         trigger: pinRef.current,
         start: "top top",
-        end: isMobile ? "+=180%" : "+=250%",
+        end: isMobile ? "+=140%" : "+=190%",
         pin: true,
         scrub: 0.5,
         anticipatePin: 1,
@@ -369,18 +404,20 @@ export default function Projects() {
             <span className="hidden h-3 w-[1px] bg-white/20 sm:inline-block" />
 
             <div className="flex items-center gap-5">
-              <Magnetic strength={0.22}>
-                <a
-                  href={activeProject.liveUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  data-cursor="OPEN"
-                  className="inline-flex items-center gap-1 border-b border-white/35 pb-0.5 font-mono-tech text-[10px] tracking-[0.22em] text-[#F5F5F5] uppercase transition-colors hover:border-white hover:text-white"
-                >
-                  <span>LIVE</span>
-                  <ArrowUpRight className="h-3 w-3" />
-                </a>
-              </Magnetic>
+              {activeProject.liveUrl ? (
+                <Magnetic strength={0.22}>
+                  <a
+                    href={activeProject.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    data-cursor="OPEN"
+                    className="inline-flex items-center gap-1 border-b border-white/35 pb-0.5 font-mono-tech text-[10px] tracking-[0.22em] text-[#F5F5F5] uppercase transition-colors hover:border-white hover:text-white"
+                  >
+                    <span>LIVE</span>
+                    <ArrowUpRight className="h-3 w-3" />
+                  </a>
+                </Magnetic>
+              ) : null}
 
               <Magnetic strength={0.22}>
                 <a
@@ -412,18 +449,37 @@ export default function Projects() {
           >
             {PROJECTS.map((project, idx) => {
               const isActive = idx === activeIndex;
+              const handleCardActivate = () => {
+                if (isActive && project.liveUrl) {
+                  window.open(project.liveUrl, "_blank", "noopener,noreferrer");
+                } else {
+                  navigateToProject(idx);
+                }
+              };
+
               return (
-                <button
+                <div
                   key={project.id}
                   ref={(el) => {
                     cardsRef.current[idx] = el;
                   }}
-                  type="button"
-                  onClick={() => navigateToProject(idx)}
-                  aria-label={`Select project ${project.number}: ${project.title}`}
+                  role="button"
+                  tabIndex={0}
+                  onClick={handleCardActivate}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      handleCardActivate();
+                    }
+                  }}
+                  aria-label={
+                    isActive
+                      ? `Open live project ${project.number}: ${project.title}`
+                      : `Focus project ${project.number}: ${project.title}`
+                  }
                   aria-current={isActive ? "true" : undefined}
-                  data-cursor={isActive ? "ACTIVE" : "FOCUS"}
-                  className={`absolute h-[205px] w-[265px] overflow-hidden border text-left transition-[border-color,box-shadow] duration-500 focus:outline-none sm:h-[230px] sm:w-[330px] md:h-[265px] md:w-[410px] ${
+                  data-cursor={isActive ? "OPEN" : "FOCUS"}
+                  className={`absolute h-[205px] w-[265px] cursor-pointer overflow-hidden border text-left transition-[border-color,box-shadow] duration-500 focus:outline-none sm:h-[230px] sm:w-[330px] md:h-[265px] md:w-[410px] ${
                     isActive
                       ? "border-white/50 shadow-[0_28px_80px_rgba(0,0,0,0.92),0_0_36px_rgba(255,255,255,0.09)]"
                       : "border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.85)] hover:border-white/35"
@@ -434,7 +490,7 @@ export default function Projects() {
                     project={project}
                     isActive={isActive}
                   />
-                </button>
+                </div>
               );
             })}
           </div>

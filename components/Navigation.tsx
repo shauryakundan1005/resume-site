@@ -15,7 +15,7 @@ const DRAWER_ITEMS = [
   { label: "PROLOGUE", href: "#hero", index: "00", note: "00:00 — 00:10 Portrait" },
   { label: "ABOUT", href: "#about", index: "01", note: "Philosophy & Practice" },
   { label: "EXPERIENCE", href: "#experience", index: "02", note: "DRDO & Academic Record" },
-  { label: "SELECTED WORK", href: "#work", index: "03", note: "04 Commissioned Builds" },
+  { label: "SELECTED WORK", href: "#work", index: "03", note: "03 Selected Builds" },
   { label: "EXPERTISE", href: "#expertise", index: "04", note: "Systems & Intelligence" },
   { label: "CONTACT", href: "#contact", index: "05", note: "Inquiries & Links" },
 ];
